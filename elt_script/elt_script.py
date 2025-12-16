@@ -77,4 +77,8 @@ subprocess_env = dict(PGPASSWORD=destination_config['password'])
 # Execute the load command
 subprocess.run(load_command, env=subprocess_env, check=True)
 
+# Wait a bit to ensure all connections are closed and data is committed
+print("Waiting for connections to close and data to be committed...")
+time.sleep(5)
+
 print("Ending ELT script...")
